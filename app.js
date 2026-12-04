@@ -1,49 +1,167 @@
-const countries = [
-  { name: "China", color: "#252824", estimate: false },
-  { name: "India", color: "#b5512f", estimate: false },
-  { name: "Nigeria", color: "#efb51e", estimate: true },
-  { name: "Pakistan", color: "#8fa6a1", estimate: true },
-  { name: "Russia", color: "#5f7b74", estimate: false },
-];
+const content = window.SITE_CONTENT;
+const countries = content.statistics.countries;
+const dimensions = content.statistics.dimensions;
 
-const dimensions = [
-  {
-    name: "Power Distance",
-    short: "Power<br>Distance",
-    values: [80, 77, 80, 55, 93],
-    focus: false,
-  },
-  {
-    name: "Individualism",
-    short: "Individualism",
-    values: [20, 48, 30, 14, 39],
-    focus: true,
-  },
-  {
-    name: "Masculinity",
-    short: "Masculinity",
-    values: [66, 56, 60, 50, 36],
-    focus: false,
-  },
-  {
-    name: "Uncertainty Avoidance",
-    short: "Uncertainty<br>Avoidance",
-    values: [30, 40, 55, 70, 95],
-    focus: true,
-  },
-  {
-    name: "Long Term Orientation",
-    short: "Long-term<br>Orientation",
-    values: [87, 51, 13, 50, 81],
-    focus: true,
-  },
-  {
-    name: "Indulgence",
-    short: "Indulgence",
-    values: [24, 26, 84, 0, 20],
-    focus: false,
-  },
-];
+function setText(id, text) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = text;
+}
+
+function createParagraph(text, className) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  if (className) paragraph.className = className;
+  return paragraph;
+}
+
+function createIcon(name, className = "motion-icon") {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  svg.setAttribute("class", className);
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `#icon-${name}`);
+  svg.appendChild(use);
+  return svg;
+}
+
+function createStoryBlocks(host, blocks) {
+  if (!host) return;
+  blocks.forEach(block => {
+    const article = document.createElement("article");
+    article.className = "copy-block reveal";
+
+    article.appendChild(createParagraph(block.label, "block-label"));
+
+    const title = document.createElement("h3");
+    title.textContent = block.title;
+    article.appendChild(title);
+
+    block.body.forEach(text => article.appendChild(createParagraph(text)));
+
+    if (block.icons.length) {
+      const iconLine = document.createElement("div");
+      iconLine.className = "icon-line";
+      iconLine.setAttribute("aria-hidden", "true");
+      block.icons.forEach(name => {
+        const icon = createIcon(
+          name,
+          name === "bike"
+            ? "motion-icon bike-icon"
+            : host.id === "streetFlow"
+              ? "motion-icon"
+              : "wide-icon motion-icon"
+        );
+        iconLine.appendChild(icon);
+      });
+      article.appendChild(iconLine);
+    }
+
+    host.appendChild(article);
+  });
+}
+
+function applyContent() {
+  document.title = content.pageTitle;
+  setText("brandText", content.pageTitle);
+  document.querySelector(".brand")?.setAttribute("aria-label", content.pageTitle);
+
+  setText("navGreetings", content.navigation.greetingWays);
+  setText("navStatistics", content.navigation.statistics);
+  setText("navCanteen", content.navigation.canteenChoices);
+  setText("navLimits", content.navigation.limits);
+
+  setText("heroEyebrow", content.hero.eyebrow);
+  setText("heroTitle", content.hero.title);
+  setText("heroTitleAccent", content.hero.titleAccent);
+  const countryList = document.getElementById("countryList");
+  if (countryList) {
+    countryList.replaceChildren(
+      ...content.hero.countries.map(country => {
+        const item = document.createElement("li");
+        item.textContent = country;
+        return item;
+      })
+    );
+  }
+  document.getElementById("scrollCue")?.setAttribute("aria-label", content.hero.scrollLabel);
+
+  setText("introEyebrow", content.introduction.eyebrow);
+  setText("lede-title", content.introduction.title);
+  setText("introBody", content.introduction.paragraphs.join(" "));
+
+  setText("streetChapter", content.street.chapter);
+  setText("street-title", content.street.title);
+  createStoryBlocks(document.getElementById("streetFlow"), content.street.paragraphs);
+
+  setText("statisticsEyebrow", content.statistics.eyebrow);
+  setText("statistics-title", content.statistics.title);
+  setText("chartSource", content.statistics.source);
+  document.getElementById("chartPlot")?.setAttribute(
+    "aria-label",
+    content.statistics.chartLabel
+  );
+
+  const legend = document.getElementById("chartLegend");
+  if (legend) {
+    legend.replaceChildren(
+      ...countries.map(country => {
+        const item = document.createElement("span");
+        const swatch = document.createElement("i");
+        if (country.estimate) swatch.className = "is-estimate";
+        swatch.style.setProperty("--legend", country.color);
+        item.append(swatch, document.createTextNode(
+          `${country.name}${country.estimate ? " (est.)" : ""}`
+        ));
+        return item;
+      })
+    );
+  }
+
+  const analysis = document.getElementById("statisticsAnalysis");
+  if (analysis) {
+    const [lead, ...details] = content.statistics.paragraphs;
+    const leadParagraph = createParagraph(lead, "reveal");
+    const detailColumn = document.createElement("div");
+    details.forEach(text => {
+      detailColumn.appendChild(createParagraph(text, "reveal"));
+    });
+    analysis.replaceChildren(leadParagraph, detailColumn);
+  }
+
+  setText("canteenChapter", content.canteen.chapter);
+  setText("canteen-title", content.canteen.title);
+  createStoryBlocks(document.getElementById("canteenFlow"), content.canteen.paragraphs);
+
+  setText("uaiEyebrow", content.uncertaintyAvoidance.eyebrow);
+  setText("interpretation-title", content.uncertaintyAvoidance.title);
+  setText("uaiCountry", content.uncertaintyAvoidance.country);
+  const number = document.getElementById("uaiNumber");
+  if (number) number.dataset.count = content.uncertaintyAvoidance.score;
+  const uaiParagraphs = document.getElementById("uaiParagraphs");
+  if (uaiParagraphs) {
+    uaiParagraphs.replaceChildren(
+      ...content.uncertaintyAvoidance.paragraphs.map(text =>
+        createParagraph(text, "reveal")
+      )
+    );
+  }
+
+  setText("limitsEyebrow", content.limits.eyebrow);
+  setText("limits-title", content.limits.title);
+  const limitsList = document.getElementById("limitsList");
+  if (limitsList) {
+    limitsList.replaceChildren(
+      ...content.limits.paragraphs.map(text => createParagraph(text, "reveal"))
+    );
+  }
+
+  setText("conclusionEyebrow", content.conclusion.eyebrow);
+  setText("conclusion-title", content.conclusion.title);
+  setText("conclusionParagraph", content.conclusion.paragraph);
+  setText("sourceLink", content.footer.sourceName);
+  setText("footerPageLabel", content.footer.pageLabel);
+  document.getElementById("sourceLink")?.setAttribute("href", content.footer.sourceUrl);
+}
 
 function renderBarChart() {
   const plot = document.getElementById("chartPlot");
@@ -88,7 +206,7 @@ function renderBarChart() {
 
     const label = document.createElement("div");
     label.className = "dimension-label";
-    label.innerHTML = dimension.short;
+    label.textContent = dimension.name;
 
     group.append(bars, label);
     plot.appendChild(group);
@@ -262,6 +380,7 @@ function setupParallax() {
   update();
 }
 
+applyContent();
 renderBarChart();
 setupReveals();
 setupChartAnimation();

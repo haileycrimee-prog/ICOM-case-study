@@ -44,13 +44,13 @@
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#top" aria-label="Cross-Cultural Differences in Campus">
       <svg class="brand-icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
-      <span>Cross-Cultural Differences in Campus</span>
+      <span id="brandText">Cross-Cultural Differences in Campus</span>
     </a>
     <nav class="site-nav" aria-label="Sections">
-      <a href="#greetings" data-nav="greetings">Greeting ways</a>
-      <a href="#statistics" data-nav="statistics">Statistics</a>
-      <a href="#canteen" data-nav="canteen">Canteen choices</a>
-      <a href="#limits" data-nav="limits">Limits</a>
+      <a href="#greetings" data-nav="greetings"><span id="navGreetings">Greeting ways</span></a>
+      <a href="#statistics" data-nav="statistics"><span id="navStatistics">Statistics</span></a>
+      <a href="#canteen" data-nav="canteen"><span id="navCanteen">Canteen choices</span></a>
+      <a href="#limits" data-nav="limits"><span id="navLimits">Limits</span></a>
     </nav>
   </header>
 
@@ -93,33 +93,23 @@
       <div class="hero-shade" aria-hidden="true"></div>
 
       <div class="hero-copy">
-        <p class="eyebrow reveal">Social scenarios</p>
+        <p class="eyebrow reveal" id="heroEyebrow">Social scenarios</p>
         <h1 id="hero-title" class="reveal">
-          Cross-Cultural Differences in Campus:
-          <em>Greeting Ways and Canteen Choices</em>
+          <span id="heroTitle">Cross-Cultural Differences in Campus:</span>
+          <em id="heroTitleAccent">Greeting Ways and Canteen Choices</em>
         </h1>
-        <ul class="country-list reveal" aria-label="Countries">
-          <li>China</li>
-          <li>Russia</li>
-          <li>Nigeria</li>
-          <li>Pakistan</li>
-          <li>India</li>
-        </ul>
+        <ul class="country-list reveal" id="countryList" aria-label="Countries"></ul>
       </div>
 
-      <a class="scroll-cue" href="#greetings" aria-label="Continue to greeting ways">
+      <a class="scroll-cue" id="scrollCue" href="#greetings" aria-label="Continue to greeting ways">
         <svg aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
       </a>
     </section>
 
     <section class="lede" aria-labelledby="lede-title">
-      <p class="eyebrow reveal">Social scenarios</p>
+      <p class="eyebrow reveal" id="introEyebrow">Social scenarios</p>
       <h2 id="lede-title" class="reveal">Daily campus encounters</h2>
-      <p class="reveal">
-        Daily campus encounters show how social expectations differ, and food choices at canteen to some extent reflect various cultural habits.
-        I regularly meet international students generally from Russia, Nigeria, Pakistan and India on campus.
-        Their roadside greetings and canteen choices offer a vivid sight into how culture patterns show in everyday behavior.
-      </p>
+      <p class="reveal" id="introBody"></p>
     </section>
 
     <section class="story story-street" id="greetings" aria-labelledby="street-title">
@@ -151,64 +141,21 @@
           </svg>
         </div>
         <div class="street-overlay">
-          <p class="chapter-number">01</p>
+          <p class="chapter-number" id="streetChapter">01</p>
           <h2 id="street-title">On public walkways</h2>
         </div>
       </div>
 
-      <div class="story-flow">
-        <article class="copy-block reveal">
-          <p class="block-label">Nigeria · Pakistan · India</p>
-          <h3>Students tend to pause fully when they run into someone they know.</h3>
-          <p>After exchanging greetings, they very often start a conversation right on the spot.</p>
-          <div class="icon-line" aria-hidden="true">
-            <svg class="motion-icon"><use href="#icon-pause"></use></svg>
-            <svg class="motion-icon"><use href="#icon-chat"></use></svg>
-          </div>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">Conversation right on the spot</p>
-          <h3>I once saw a student riding a bicycle notice a friend, turn back and return to shake his hand.</h3>
-          <div class="icon-line" aria-hidden="true">
-            <svg class="motion-icon bike-icon"><use href="#icon-bike"></use></svg>
-          </div>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">Along walkways</p>
-          <h3>Groups of three to five international students chatting at length along walkways</h3>
-          <p>Sometimes even directly in the middle of a path.</p>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">China</p>
-          <h3>Chinese students usually offer a short verbal greeting and continue walking.</h3>
-          <p>Handshakes and hugs feel overly formal for casual encounters. Chinese students seldom stay to chat after a casual greeting.</p>
-          <p>When extended conversation is needed, they tend to arrange in places such as a café or a bench, rather than talking at length by the roadside.</p>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">Russia</p>
-          <h3>Russian students also tend to keep roadside greetings brief.</h3>
-          <p>Although they may stop for a short exchange.</p>
-        </article>
-      </div>
+      <div class="story-flow" id="streetFlow"></div>
     </section>
 
     <section class="statistics" id="statistics" aria-labelledby="statistics-title">
       <div class="statistics-head reveal">
-        <p class="eyebrow">Hofstede’s cultural dimensions framework</p>
+        <p class="eyebrow" id="statisticsEyebrow">Hofstede’s cultural dimensions framework</p>
         <h2 id="statistics-title">Country comparison bar chart</h2>
       </div>
 
-      <div class="chart-legend reveal" aria-label="Country legend">
-        <span><i style="--legend:#252824"></i>China</span>
-        <span><i style="--legend:#b5512f"></i>India</span>
-        <span><i class="is-estimate" style="--legend:#efb51e"></i>Nigeria (est.)</span>
-        <span><i class="is-estimate" style="--legend:#8fa6a1"></i>Pakistan (est.)</span>
-        <span><i style="--legend:#5f7b74"></i>Russia</span>
-      </div>
+      <div class="chart-legend reveal" id="chartLegend" aria-label="Country legend"></div>
 
       <div class="chart-shell reveal" id="hofstedeChart">
         <div class="chart-y-axis" aria-hidden="true">
@@ -222,24 +169,10 @@
       </div>
 
       <figure class="chart-source reveal">
-        <figcaption>Geert Hofstede country comparison · <span>(est.)</span> indicates an estimated score</figcaption>
+        <figcaption id="chartSource">Geert Hofstede country comparison · (est.) indicates an estimated score</figcaption>
       </figure>
 
-      <div class="stat-analysis">
-        <p class="reveal">These differences can be interpreted through Hofstede’s cultural dimensions framework, supported by established cross-cultural data.</p>
-        <div>
-          <p class="reveal">
-            According to Hofstede’s data, China scores 20 for individualism, Pakistan 14, Russia 39 and India 48.
-            The overall low scores marking them as collectivist cultures.
-            In collectivist contexts, maintaining in-group bonds and demonstrating interpersonal warmth are core social values.
-          </p>
-          <p class="reveal">
-            However, long-term orientation varies widely.
-            Pakistan (50), India (51), and especially Nigeria (13) score relatively low on long-term orientation, indicating that their cultures lean more toward short-term normative values.
-            They may value more on immediate social connection and present-moment relationships, which helps explain why a casual roadside meeting easily develops into an unplanned and lengthy conversation.
-          </p>
-        </div>
-      </div>
+      <div class="stat-analysis" id="statisticsAnalysis"></div>
 
       <div class="sr-only" id="chartTable"></div>
     </section>
@@ -262,47 +195,23 @@
           <span class="scene-divider"></span>
         </div>
         <div class="canteen-overlay">
-          <p class="chapter-number">02</p>
+          <p class="chapter-number" id="canteenChapter">02</p>
           <h2 id="canteen-title">A second scene appears in the canteen.</h2>
         </div>
       </div>
 
-      <div class="story-flow">
-        <article class="copy-block reveal">
-          <p class="block-label">Self-service counter</p>
-          <h3>Russian students very often choose the self-service counter.</h3>
-          <p>Dishes are visible and they can see exactly what they are taking.</p>
-          <svg class="wide-icon motion-icon" aria-hidden="true"><use href="#icon-tray"></use></svg>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">Ordering window</p>
-          <h3>I have seen students from Nigeria, Pakistan and India at the ordering window.</h3>
-          <p>I have almost never seen a Russian student use it.</p>
-          <svg class="wide-icon motion-icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
-        </article>
-
-        <article class="copy-block reveal">
-          <p class="block-label">At that window</p>
-          <h3>The food is not visible.</h3>
-          <p>Students must understand the menu and language to know what will arrive. This uncertainty may make the window less attractive to Russian students.</p>
-        </article>
-      </div>
+      <div class="story-flow" id="canteenFlow"></div>
     </section>
 
     <section class="interpretation" id="interpretation" aria-labelledby="interpretation-title">
       <div class="interpretation-number" aria-hidden="true">
         <span id="uaiNumber" data-count="95">0</span>
-        <small>Russia</small>
+        <small id="uaiCountry">Russia</small>
       </div>
       <div class="interpretation-copy">
-        <p class="eyebrow">Uncertainty avoidance</p>
+        <p class="eyebrow" id="uaiEyebrow">Uncertainty avoidance</p>
         <h2 id="interpretation-title" class="reveal">Uncertainty avoidance offers a useful way to discuss this observation.</h2>
-        <p class="reveal">Russia scores 95 for uncertainty avoidance, which is relatively the highest among the countries where other international students come from.</p>
-        <p class="reveal">This may suggest a stronger preference for clear routines and predictable choices.</p>
-        <p class="reveal">A visible buffet gives Russian students more control and reduces dependence on unfamiliar wording.</p>
-        <p class="reveal">The ordering window can still be manageable, but it leaves more to interpretation, especially when language is a barrier.</p>
-        <p class="reveal">This does not mean that Russian students dislike trying new food. The process of choosing may matter as much as the food itself.</p>
+        <div id="uaiParagraphs"></div>
       </div>
       <div class="choice-chain" aria-hidden="true">
         <span><svg><use href="#icon-tray"></use></svg></span>
@@ -316,13 +225,10 @@
     <section class="limits" id="limits" aria-labelledby="limits-title">
       <div class="limits-inner">
         <div>
-          <p class="eyebrow">Several limits should be considered.</p>
+          <p class="eyebrow" id="limitsEyebrow">Several limits should be considered.</p>
           <h2 id="limits-title" class="reveal">Hofstede’s figures describe national averages rather than individual people.</h2>
         </div>
-        <div class="limits-list">
-          <p class="reveal">The number of observed students is small, and international students are a selected group.</p>
-          <p class="reveal">Personalities, religion, English ability, urban or rural upbringing and length of stay abroad can all shape behavior.</p>
-        </div>
+        <div class="limits-list" id="limitsList"></div>
       </div>
     </section>
 
@@ -331,17 +237,18 @@
         <svg><use href="#icon-globe"></use></svg>
       </div>
       <div class="conclusion-copy">
-        <p class="eyebrow">Overall</p>
+        <p class="eyebrow" id="conclusionEyebrow">Overall</p>
         <h2 id="conclusion-title" class="reveal">Campus greetings and canteen choices show how cultural patterns appear in small decisions about stopping, touching and selecting food.</h2>
-        <p class="reveal">Hofstede’s dimensions provide useful context to interpret these differences, which also helps improve intercultural communicating and understanding in our campus.</p>
+        <p class="reveal" id="conclusionParagraph">Hofstede’s dimensions provide useful context to interpret these differences, which also helps improve intercultural communicating and understanding in our campus.</p>
       </div>
       <footer class="source-footer">
-        <a href="https://geerthofstede.com/" target="_blank" rel="noreferrer">Geert Hofstede</a>
-        <span>Cross-Cultural Differences in Campus</span>
+        <a id="sourceLink" href="https://geerthofstede.com/" target="_blank" rel="noreferrer">Geert Hofstede</a>
+        <span id="footerPageLabel">Cross-Cultural Differences in Campus</span>
       </footer>
     </section>
   </main>
 
+  <script src="content.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
