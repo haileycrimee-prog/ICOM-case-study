@@ -14,7 +14,7 @@ window.SITE_CONTENT = {
   },
 
   hero: {
-    eyebrow: "Social scenarios",
+    eyebrow: "Campus scenarios",
     title: "Cross-Cultural Differences in Campus:",
     titleAccent: "Greeting Ways and Canteen Choices",
     countries: ["China", "Russia", "Nigeria", "Pakistan", "India"],
