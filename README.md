@@ -6,6 +6,8 @@ The site is a dependency-free HTML, CSS and JavaScript build. Open `index.html` 
 
 Use a 16:9 browser window at 1920 by 1080 or 1440 by 900. Hide browser controls and scroll through the page while narrating. The chart bars animate upward the first time the statistics section enters the viewport.
 
+On desktop, the statistics chart stays pinned as the page scrolls into the analysis state. The two highlighted groups, Individualism and Long-term Orientation, lift out of the full chart and reassemble as the smaller chart beside the analysis text. Mobile layouts keep the two states in normal document flow without the flight animation.
+
 Keyboard interactions:
 
 - Tab moves through the chart bars and reveals the numeric tooltip.

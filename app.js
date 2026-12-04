@@ -14,6 +14,22 @@ function createParagraph(text, className) {
   return paragraph;
 }
 
+function renderCountryLegend(host) {
+  if (!host) return;
+  host.replaceChildren(
+    ...countries.map(country => {
+      const item = document.createElement("span");
+      const swatch = document.createElement("i");
+      if (country.estimate) swatch.className = "is-estimate";
+      swatch.style.setProperty("--legend", country.color);
+      item.append(swatch, document.createTextNode(
+        `${country.name}${country.estimate ? " (est.)" : ""}`
+      ));
+      return item;
+    })
+  );
+}
+
 function createIcon(name, className = "motion-icon") {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
@@ -101,31 +117,16 @@ function applyContent() {
     content.statistics.chartLabel
   );
 
-  const legend = document.getElementById("chartLegend");
-  if (legend) {
-    legend.replaceChildren(
-      ...countries.map(country => {
-        const item = document.createElement("span");
-        const swatch = document.createElement("i");
-        if (country.estimate) swatch.className = "is-estimate";
-        swatch.style.setProperty("--legend", country.color);
-        item.append(swatch, document.createTextNode(
-          `${country.name}${country.estimate ? " (est.)" : ""}`
-        ));
-        return item;
-      })
-    );
-  }
+  renderCountryLegend(document.getElementById("chartLegend"));
+  renderCountryLegend(document.getElementById("miniChartLegend"));
 
-  const analysis = document.getElementById("statisticsAnalysis");
+  const analysis = document.getElementById("analysisCopy");
   if (analysis) {
-    const [lead, ...details] = content.statistics.paragraphs;
-    const leadParagraph = createParagraph(lead, "reveal");
-    const detailColumn = document.createElement("div");
-    details.forEach(text => {
-      detailColumn.appendChild(createParagraph(text, "reveal"));
-    });
-    analysis.replaceChildren(leadParagraph, detailColumn);
+    analysis.replaceChildren(
+      ...content.statistics.paragraphs.map(text =>
+        createParagraph(text, "analysis-paragraph")
+      )
+    );
   }
 
   setText("canteenChapter", content.canteen.chapter);
@@ -245,6 +246,63 @@ function renderBarChart() {
   tableHost.appendChild(table);
 }
 
+function renderMiniChart() {
+  const plot = document.getElementById("miniChartPlot");
+  if (!plot) return;
+
+  const focusedDimensions = dimensions.filter(dimension => dimension.focus);
+  plot.style.gridTemplateColumns = `repeat(${focusedDimensions.length}, minmax(0, 1fr))`;
+  plot.setAttribute(
+    "aria-label",
+    `Grouped bar chart comparing five countries on ${focusedDimensions
+      .map(dimension => dimension.name.toLowerCase())
+      .join(" and ")}`
+  );
+
+  focusedDimensions.forEach((dimension, dimensionIndex) => {
+    const group = document.createElement("div");
+    group.className = "mini-dimension";
+    group.setAttribute("role", "group");
+    group.setAttribute(
+      "aria-label",
+      `${dimension.name}: ${countries
+        .map((country, countryIndex) => {
+          const estimate = country.estimate ? " estimated" : "";
+          return `${country.name}${estimate} ${dimension.values[countryIndex]}`;
+        })
+        .join(", ")}`
+    );
+
+    const bars = document.createElement("div");
+    bars.className = "mini-bars";
+    countries.forEach((country, countryIndex) => {
+      const value = dimension.values[countryIndex];
+      const bar = document.createElement("button");
+      bar.type = "button";
+      bar.className = `mini-bar${country.estimate ? " is-estimate" : ""}`;
+      bar.style.setProperty("--height", `${value}%`);
+      bar.style.setProperty("--bar-color", country.color);
+      bar.style.setProperty(
+        "--delay",
+        `${dimensionIndex * 120 + countryIndex * 35}ms`
+      );
+      bar.dataset.tooltip = `${country.name}: ${value}`;
+      bar.setAttribute(
+        "aria-label",
+        `${country.name}${country.estimate ? ", estimated" : ""}: ${value} in ${dimension.name}`
+      );
+      bars.appendChild(bar);
+    });
+
+    const label = document.createElement("div");
+    label.className = "mini-dimension-label";
+    label.textContent = dimension.name;
+
+    group.append(bars, label);
+    plot.appendChild(group);
+  });
+}
+
 function setupReveals() {
   const revealObserver = new IntersectionObserver(
     entries => {
@@ -284,6 +342,186 @@ function setupChartAnimation() {
   );
 
   chartObserver.observe(chart);
+}
+
+function setupStatisticsSequence() {
+  const section = document.getElementById("statistics");
+  const stage = document.getElementById("statisticsStage");
+  const chartPage = document.getElementById("statisticsChartPage");
+  const analysis = document.getElementById("statisticsAnalysis");
+  const panel = document.getElementById("analysisChartPanel");
+  const copy = document.getElementById("analysisCopy");
+  const flightLayer = document.getElementById("chartFlightLayer");
+  const sourcePlot = document.getElementById("chartPlot");
+  const miniPlot = document.getElementById("miniChartPlot");
+  if (
+    !section ||
+    !stage ||
+    !chartPage ||
+    !analysis ||
+    !panel ||
+    !copy ||
+    !flightLayer ||
+    !sourcePlot ||
+    !miniPlot
+  ) {
+    return;
+  }
+
+  const sourceGroups = Array.from(sourcePlot.querySelectorAll(".dimension.is-focus"));
+  const targetGroups = Array.from(miniPlot.querySelectorAll(".mini-dimension"));
+  const sourceBars = sourceGroups.map(group => group.querySelector(".bars"));
+  const targetBars = targetGroups.map(group => group.querySelector(".mini-bars"));
+  const desktopQuery = window.matchMedia("(min-width: 821px)");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const flights = targetBars.map(targetBarSet => {
+    const clone = targetBarSet.cloneNode(true);
+    clone.classList.add("flight-bars");
+    clone.querySelectorAll("button").forEach(button => {
+      button.tabIndex = -1;
+      button.removeAttribute("aria-label");
+    });
+    flightLayer.appendChild(clone);
+    return clone;
+  });
+
+  let measurements = [];
+  let frame = 0;
+
+  const clamp = (value, min = 0, max = 1) =>
+    Math.min(Math.max(value, min), max);
+  const smoothstep = (start, end, value) => {
+    const amount = clamp((value - start) / (end - start));
+    return amount * amount * (3 - 2 * amount);
+  };
+  const lerp = (start, end, amount) => start + (end - start) * amount;
+
+  const measure = () => {
+    const stageRect = stage.getBoundingClientRect();
+    measurements = flights.map((flight, index) => {
+      const sourceRect = sourceBars[index].getBoundingClientRect();
+      const targetRect = targetBars[index].getBoundingClientRect();
+      return {
+        sourceX: sourceRect.left - stageRect.left,
+        sourceY: sourceRect.top - stageRect.top,
+        sourceWidth: sourceRect.width,
+        sourceHeight: sourceRect.height,
+        targetX: targetRect.left - stageRect.left,
+        targetY: targetRect.top - stageRect.top,
+        targetWidth: targetRect.width,
+        targetHeight: targetRect.height
+      };
+    });
+  };
+
+  const resetDesktopState = () => {
+    section.style.removeProperty("--stats-progress");
+    section.style.removeProperty("--non-focus-opacity");
+    chartPage.style.removeProperty("opacity");
+    chartPage.style.removeProperty("pointer-events");
+    panel.style.removeProperty("opacity");
+    panel.style.removeProperty("transform");
+    copy.style.removeProperty("opacity");
+    copy.style.removeProperty("transform");
+    analysis.removeAttribute("aria-hidden");
+    analysis.inert = false;
+    chartPage.inert = false;
+    sourceBars.forEach(barSet => {
+      barSet.style.removeProperty("opacity");
+      barSet.querySelectorAll("button").forEach(button => {
+        button.tabIndex = 0;
+      });
+    });
+    flights.forEach(flight => {
+      flight.style.removeProperty("opacity");
+      flight.style.removeProperty("transform");
+      flight.style.removeProperty("width");
+      flight.style.removeProperty("height");
+    });
+  };
+
+  const update = () => {
+    frame = 0;
+    if (!desktopQuery.matches) {
+      resetDesktopState();
+      return;
+    }
+
+    const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
+    const progress = clamp(-section.getBoundingClientRect().top / travel);
+    section.style.setProperty("--stats-progress", progress.toFixed(4));
+    section.style.setProperty(
+      "--non-focus-opacity",
+      String(1 - smoothstep(0.05, 0.28, progress) * 0.84)
+    );
+
+    const chartReveal = 1 - smoothstep(0.56, 0.72, progress);
+    const copyReveal = smoothstep(0.6, 0.8, progress);
+    const miniReveal = smoothstep(0.6, 0.8, progress);
+    const flightReveal = smoothstep(0.06, 0.16, progress) *
+      (1 - smoothstep(0.72, 0.88, progress));
+    const showAnalysis = progress >= 0.6;
+
+    chartPage.style.opacity = String(reducedMotionQuery.matches ? (showAnalysis ? 0 : 1) : chartReveal);
+    chartPage.style.pointerEvents = showAnalysis ? "none" : "";
+    chartPage.inert = showAnalysis;
+    analysis.toggleAttribute("aria-hidden", !showAnalysis);
+    analysis.inert = !showAnalysis;
+
+    sourceBars.forEach(barSet => {
+      barSet.style.opacity = String(1 - flightReveal);
+      barSet.querySelectorAll("button").forEach(button => {
+        button.tabIndex = flightReveal > 0.5 ? -1 : 0;
+      });
+    });
+
+    panel.style.opacity = String(miniReveal);
+    copy.style.opacity = String(copyReveal);
+
+    flights.forEach((flight, index) => {
+      const measurement = measurements[index];
+      if (!measurement) return;
+      const stagger = index * 0.025;
+      const amount = reducedMotionQuery.matches
+        ? 1
+        : smoothstep(0.14 + stagger, 0.66 + stagger, progress);
+      const x = lerp(measurement.sourceX, measurement.targetX, amount);
+      const y = reducedMotionQuery.matches
+        ? measurement.targetY
+        : lerp(measurement.sourceY, measurement.targetY, amount) -
+          Math.sin(amount * Math.PI) * Math.min(window.innerHeight * 0.08, 72);
+      const scaleX = lerp(measurement.sourceWidth / measurement.targetWidth, 1, amount);
+      const scaleY = lerp(measurement.sourceHeight / measurement.targetHeight, 1, amount);
+
+      flight.style.width = `${measurement.targetWidth}px`;
+      flight.style.height = `${measurement.targetHeight}px`;
+      flight.style.transform =
+        `translate3d(${x}px, ${y}px, 0) scale(${scaleX}, ${scaleY})`;
+      flight.style.opacity = reducedMotionQuery.matches
+        ? "0"
+        : String(flightReveal);
+    });
+  };
+
+  const queueUpdate = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(update);
+  };
+  const remeasure = () => {
+    measure();
+    queueUpdate();
+  };
+
+  window.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", remeasure);
+  desktopQuery.addEventListener("change", remeasure);
+  reducedMotionQuery.addEventListener("change", queueUpdate);
+  window.addEventListener("load", remeasure, { once: true });
+
+  requestAnimationFrame(() => {
+    measure();
+    update();
+  });
 }
 
 function setupCounters() {
@@ -382,8 +620,10 @@ function setupParallax() {
 
 applyContent();
 renderBarChart();
+renderMiniChart();
 setupReveals();
 setupChartAnimation();
+setupStatisticsSequence();
 setupCounters();
 setupSectionStates();
 setupParallax();

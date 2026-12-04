@@ -150,31 +150,54 @@
     </section>
 
     <section class="statistics" id="statistics" aria-labelledby="statistics-title">
-      <div class="statistics-head reveal">
-        <p class="eyebrow" id="statisticsEyebrow">Hofstede’s cultural dimensions framework</p>
-        <h2 id="statistics-title">Country comparison bar chart</h2>
-      </div>
+      <div class="statistics-stage" id="statisticsStage">
+        <div class="statistics-chart-page" id="statisticsChartPage">
+          <div class="statistics-head reveal">
+            <p class="eyebrow" id="statisticsEyebrow">Hofstede’s cultural dimensions framework</p>
+            <h2 id="statistics-title">Country comparison bar chart</h2>
+          </div>
 
-      <div class="chart-legend reveal" id="chartLegend" aria-label="Country legend"></div>
+          <div class="chart-legend reveal" id="chartLegend" aria-label="Country legend"></div>
 
-      <div class="chart-shell reveal" id="hofstedeChart">
-        <div class="chart-y-axis" aria-hidden="true">
-          <span>100</span>
-          <span>75</span>
-          <span>50</span>
-          <span>25</span>
-          <span>0</span>
+          <div class="chart-shell reveal" id="hofstedeChart">
+            <div class="chart-y-axis" aria-hidden="true">
+              <span>100</span>
+              <span>75</span>
+              <span>50</span>
+              <span>25</span>
+              <span>0</span>
+            </div>
+            <div class="chart-plot" id="chartPlot" role="group" aria-label="Grouped bar chart comparing five countries across six Hofstede dimensions"></div>
+          </div>
+
+          <figure class="chart-source reveal">
+            <figcaption id="chartSource">Geert Hofstede country comparison · (est.) indicates an estimated score</figcaption>
+          </figure>
         </div>
-        <div class="chart-plot" id="chartPlot" role="group" aria-label="Grouped bar chart comparing five countries across six Hofstede dimensions"></div>
+
+        <div class="stat-analysis" id="statisticsAnalysis" aria-hidden="true">
+          <div class="analysis-chart-panel" id="analysisChartPanel">
+            <div class="mini-chart-legend" id="miniChartLegend" aria-label="Country legend"></div>
+            <div class="mini-chart-shell" id="miniChart">
+              <div class="mini-chart-y-axis" aria-hidden="true">
+                <span>100</span>
+                <span>50</span>
+                <span>0</span>
+              </div>
+              <div class="mini-chart-plot" id="miniChartPlot" role="group" aria-label="Grouped bar chart comparing five countries on individualism and long-term orientation"></div>
+            </div>
+            <figure class="mini-chart-source">
+              <figcaption>Hofstede country scores · (est.) indicates an estimated score</figcaption>
+            </figure>
+          </div>
+
+          <div class="analysis-copy" id="analysisCopy"></div>
+
+          <div class="chart-flight-layer" id="chartFlightLayer" aria-hidden="true"></div>
+        </div>
+
+        <div class="sr-only" id="chartTable"></div>
       </div>
-
-      <figure class="chart-source reveal">
-        <figcaption id="chartSource">Geert Hofstede country comparison · (est.) indicates an estimated score</figcaption>
-      </figure>
-
-      <div class="stat-analysis" id="statisticsAnalysis"></div>
-
-      <div class="sr-only" id="chartTable"></div>
     </section>
 
     <section class="canteen story" id="canteen" aria-labelledby="canteen-title">

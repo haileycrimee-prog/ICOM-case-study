@@ -45,7 +45,7 @@ window.SITE_CONTENT = {
       },
       {
         label: "Conversation right on the spot",
-        title: "I once saw a student riding a bicycle notice a friend, turn back and return to shake his hand.",
+        title: "An international student riding a bick noticed a friend, turned back and stopped to shake his hand.",
         body: [],
         icons: ["bike"],
       },
@@ -106,7 +106,7 @@ window.SITE_CONTENT = {
       {
         name: "Uncertainty Avoidance",
         values: [30, 40, 55, 70, 95],
-        focus: true,
+        focus: false,
       },
       {
         name: "Long-term Orientation",
@@ -120,7 +120,6 @@ window.SITE_CONTENT = {
       },
     ],
     paragraphs: [
-      "These differences can be interpreted through Hofstede’s cultural dimensions framework, supported by established cross-cultural data.",
       "According to Hofstede’s data, China scores 20 for individualism, Pakistan 14, Russia 39 and India 48. The overall low scores marking them as collectivist cultures. In collectivist contexts, maintaining in-group bonds and demonstrating interpersonal warmth are core social values.",
       "However, long-term orientation varies widely. Pakistan (50), India (51), and especially Nigeria (13) score relatively low on long-term orientation, indicating that their cultures lean more toward short-term normative values. They may value more on immediate social connection and present-moment relationships, which helps explain why a casual roadside meeting easily develops into an unplanned and lengthy conversation.",
     ],
@@ -141,8 +140,8 @@ window.SITE_CONTENT = {
       {
         label: "Ordering window",
         title:
-          "I have seen students from Nigeria, Pakistan and India at the ordering window.",
-        body: ["I have almost never seen a Russian student use it."],
+          "There were students from Nigeria, Pakistan and India at the ordering window between times.",
+        body: ["However, I have almost never seen a Russian student use it."],
         icons: ["menu"],
       },
       {
